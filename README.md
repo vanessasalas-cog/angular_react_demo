@@ -19,6 +19,7 @@ The Clinical Trial Portal is a healthcare application that enables research team
 - **JSON Server** - Mock REST API
 - **TypeScript** - Type-safe development
 - **SCSS** - Styling
+- **ESLint + Prettier** - Code quality and formatting
 
 ## 📁 Project Structure
 
@@ -193,6 +194,28 @@ Run unit tests:
 ```bash
 npm test
 ```
+
+## 🎨 Code Quality
+
+This project includes ESLint and Prettier for code quality and formatting.
+
+### Linting Commands
+
+```bash
+# Check for linting errors
+npm run lint
+
+# Auto-fix linting errors
+npm run lint:fix
+
+# Format code with Prettier
+npm run format
+
+# Check formatting
+npm run format:check
+```
+
+See [LINTING.md](./LINTING.md) for detailed linting configuration and best practices.
 
 ## 📚 Additional Resources
 
