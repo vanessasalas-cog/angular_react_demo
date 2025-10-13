@@ -46,6 +46,8 @@ src/app/
 - Node.js (v18 or higher)
 - npm (v10 or higher)
 
+> **Note**: This repository has been verified for proper setup and functionality.
+
 ### Installation
 
 1. Clone the repository:
