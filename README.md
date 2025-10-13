@@ -1,6 +1,6 @@
 # Clinical Trial Portal - Angular Demo
 
-A comprehensive Angular application for managing clinical trials, built for Evinova Health Research. This application demonstrates medium-complexity Angular patterns and serves as a foundation for an Angular-to-React migration demo.
+A comprehensive Angular application for managing clinical trials, serves as a foundation for an Angular-to-React migration demo.
 
 ## 🏥 Overview
 
