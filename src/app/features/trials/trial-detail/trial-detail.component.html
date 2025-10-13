@@ -1,0 +1,119 @@
+<div class="trial-detail-container">
+  <div class="header-actions">
+    <button mat-button routerLink="/trials">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Trials
+    </button>
+    <button mat-raised-button color="primary" *ngIf="trial" [routerLink]="['/trials', trial.id, 'edit']">
+      <mat-icon>edit</mat-icon>
+      Edit Trial
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading && trial" class="trial-content">
+    <!-- Trial Header -->
+    <mat-card class="trial-header-card">
+      <mat-card-header>
+        <mat-card-title>{{ trial.name }}</mat-card-title>
+        <mat-card-subtitle>{{ trial.sponsor }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="trial-meta">
+          <mat-chip [color]="trial.status | statusColor" highlighted>
+            {{ trial.status | titlecase }}
+          </mat-chip>
+          <mat-chip highlighted>{{ trial.phase }}</mat-chip>
+        </div>
+        <p class="trial-description">{{ trial.description }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Trial Details Grid -->
+    <div class="details-grid">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Trial Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="info-row">
+            <span class="label">Principal Investigator:</span>
+            <span class="value">{{ trial.principalInvestigator }}</span>
+          </div>
+          <mat-divider></mat-divider>
+          <div class="info-row">
+            <span class="label">Location:</span>
+            <span class="value">{{ trial.location }}</span>
+          </div>
+          <mat-divider></mat-divider>
+          <div class="info-row">
+            <span class="label">Start Date:</span>
+            <span class="value">{{ trial.startDate | date:'mediumDate' }}</span>
+          </div>
+          <mat-divider></mat-divider>
+          <div class="info-row">
+            <span class="label">End Date:</span>
+            <span class="value">{{ trial.endDate | date:'mediumDate' }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Enrollment Status</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="enrollment-stats">
+            <div class="enrollment-numbers">
+              <div class="enrollment-item">
+                <div class="enrollment-value">{{ trial.currentEnrollment }}</div>
+                <div class="enrollment-label">Current</div>
+              </div>
+              <div class="enrollment-divider">/</div>
+              <div class="enrollment-item">
+                <div class="enrollment-value">{{ trial.targetEnrollment }}</div>
+                <div class="enrollment-label">Target</div>
+              </div>
+            </div>
+            <div class="enrollment-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="getEnrollmentPercentage()"></div>
+              </div>
+              <div class="progress-text">{{ getEnrollmentPercentage() }}% Complete</div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Participants Section -->
+    <mat-card class="participants-card">
+      <mat-card-header>
+        <mat-card-title>Enrolled Participants ({{ participants.length }})</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div *ngIf="participants.length === 0" class="no-participants">
+          <mat-icon>person_off</mat-icon>
+          <p>No participants enrolled yet</p>
+        </div>
+        <div *ngIf="participants.length > 0" class="participants-list">
+          <div *ngFor="let participant of participants" class="participant-item">
+            <div class="participant-info">
+              <mat-icon>person</mat-icon>
+              <div class="participant-details">
+                <div class="participant-name">{{ participant.firstName }} {{ participant.lastName }}</div>
+                <div class="participant-number">{{ participant.participantNumber }}</div>
+              </div>
+            </div>
+            <mat-chip [color]="participant.status | statusColor" highlighted>
+              {{ participant.status | titlecase }}
+            </mat-chip>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="trial-list-container">
+  <div class="header-section">
+    <h1>Clinical Trials</h1>
+    <button mat-raised-button color="primary" routerLink="/trials/new">
+      <mat-icon>add</mat-icon>
+      New Trial
+    </button>
+  </div>
+
+  <mat-form-field class="search-field">
+    <mat-label>Search trials</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Search by name, investigator, or location">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading" class="table-container">
+    <table mat-table [dataSource]="dataSource" matSort class="trials-table">
+      
+      <!-- Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Trial Name</th>
+        <td mat-cell *matCellDef="let trial">
+          <a [routerLink]="['/trials', trial.id]" class="trial-link">
+            {{ trial.name }}
+          </a>
+        </td>
+      </ng-container>
+
+      <!-- Phase Column -->
+      <ng-container matColumnDef="phase">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Phase</th>
+        <td mat-cell *matCellDef="let trial">{{ trial.phase }}</td>
+      </ng-container>
+
+      <!-- Status Column -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+        <td mat-cell *matCellDef="let trial">
+          <mat-chip [color]="trial.status | statusColor" highlighted>
+            {{ trial.status | titlecase }}
+          </mat-chip>
+        </td>
+      </ng-container>
+
+      <!-- Enrollment Column -->
+      <ng-container matColumnDef="enrollment">
+        <th mat-header-cell *matHeaderCellDef>Enrollment</th>
+        <td mat-cell *matCellDef="let trial">
+          <div class="enrollment-info">
+            <span>{{ trial.currentEnrollment }} / {{ trial.targetEnrollment }}</span>
+            <span class="enrollment-percentage">({{ getEnrollmentPercentage(trial) }}%)</span>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Start Date Column -->
+      <ng-container matColumnDef="startDate">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Start Date</th>
+        <td mat-cell *matCellDef="let trial">{{ trial.startDate | date:'mediumDate' }}</td>
+      </ng-container>
+
+      <!-- Principal Investigator Column -->
+      <ng-container matColumnDef="principalInvestigator">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>PI</th>
+        <td mat-cell *matCellDef="let trial">{{ trial.principalInvestigator }}</td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let trial">
+          <button mat-icon-button [routerLink]="['/trials', trial.id]" matTooltip="View Details">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button [routerLink]="['/trials', trial.id, 'edit']" matTooltip="Edit">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <!-- No data row -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+          No trials found matching your search criteria.
+        </td>
+      </tr>
+    </table>
+
+    <mat-paginator 
+      [pageSizeOptions]="[10, 25, 50]" 
+      showFirstLastButtons>
+    </mat-paginator>
+  </div>
+</div>

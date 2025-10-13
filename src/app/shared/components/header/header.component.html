@@ -1,0 +1,28 @@
+<mat-toolbar color="primary" class="header">
+  <div class="header-content">
+    <div class="logo-section">
+      <mat-icon class="logo-icon">medical_services</mat-icon>
+      <span class="title">{{ title }}</span>
+      <span class="subtitle">Evinova Health Research</span>
+    </div>
+    
+    <nav class="nav-links">
+      <a mat-button routerLink="/dashboard" routerLinkActive="active">
+        <mat-icon>dashboard</mat-icon>
+        Dashboard
+      </a>
+      <a mat-button routerLink="/trials" routerLinkActive="active">
+        <mat-icon>science</mat-icon>
+        Trials
+      </a>
+      <a mat-button routerLink="/participants" routerLinkActive="active">
+        <mat-icon>people</mat-icon>
+        Participants
+      </a>
+      <a mat-button routerLink="/reports" routerLinkActive="active">
+        <mat-icon>assessment</mat-icon>
+        Reports
+      </a>
+    </nav>
+  </div>
+</mat-toolbar>
