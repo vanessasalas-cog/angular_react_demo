@@ -27,6 +27,21 @@ View the report:
 open coverage/clinical-trial-portal/index.html
 ```
 
+### Alternative Browsers
+
+```bash
+# Use Firefox instead of Chrome
+npm run test:firefox
+
+# Chrome with CI optimizations
+npm run test:chrome
+
+# Full CI test with coverage
+npm run test:ci
+```
+
+**Having issues in headless environments?** See [HEADLESS_TESTING.md](./HEADLESS_TESTING.md) for detailed setup instructions.
+
 ## Test Structure
 
 ### Current Test Coverage

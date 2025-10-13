@@ -201,6 +201,10 @@ npm run test:watch
 
 # Generate code coverage report
 npm run test:coverage
+
+# Alternative browsers
+npm run test:firefox    # Use Firefox instead of Chrome
+npm run test:ci         # CI/CD optimized with coverage
 ```
 
 **Current Coverage:** 11 tests passing ✅
@@ -208,7 +212,9 @@ npm run test:coverage
 - TrialService (4 tests)  
 - ParticipantService (3 tests)
 
-See [TESTING.md](./TESTING.md) for detailed testing guide and best practices.
+**Documentation:**
+- [TESTING.md](./TESTING.md) - Testing guide and best practices
+- [HEADLESS_TESTING.md](./HEADLESS_TESTING.md) - Setup for CI/CD and Docker environments
 
 ## 🎨 Code Quality
 
