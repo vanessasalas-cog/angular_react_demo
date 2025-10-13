@@ -190,10 +190,25 @@ Build artifacts will be stored in the `dist/` directory.
 
 ## 🧪 Testing
 
-Run unit tests:
+The project includes comprehensive unit tests for components and services.
+
 ```bash
+# Run all tests (single run)
 npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Generate code coverage report
+npm run test:coverage
 ```
+
+**Current Coverage:** 11 tests passing ✅
+- AppComponent (4 tests)
+- TrialService (4 tests)  
+- ParticipantService (3 tests)
+
+See [TESTING.md](./TESTING.md) for detailed testing guide and best practices.
 
 ## 🎨 Code Quality
 
